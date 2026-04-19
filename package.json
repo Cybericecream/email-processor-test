@@ -3,19 +3,21 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "deploy": "wrangler deploy",
-    "dev": "wrangler dev",
-    "start": "wrangler dev",
+    "build:css": "npx @tailwindcss/cli -i ./src/styles.css -o ./src/styles.dist.css --minify",
+    "deploy": "npm run build:css && wrangler deploy",
+    "dev": "npm run build:css && wrangler dev",
+    "start": "npm run build:css && wrangler dev",
     "test": "vitest",
+    "watch:css": "npx @tailwindcss/cli -i ./src/styles.css -o ./src/styles.dist.css --watch",
     "cf-typegen": "wrangler types"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.12.4",
+    "@tailwindcss/cli": "^4.2.2",
     "@types/node": "^25.6.0",
+    "tailwindcss": "^4.2.2",
     "typescript": "^5.5.2",
     "vitest": "~3.2.0",
     "wrangler": "^4.83.0"
-  },
-  "dependencies": {
   }
 }

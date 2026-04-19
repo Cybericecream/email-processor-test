@@ -1,39 +1,18 @@
-import styles from './styles.dist.css';
-
-const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Email Processor</title>
-	<link rel="stylesheet" href="/styles.css">
-</head>
-<body class="min-h-screen bg-white">
-</body>
-</html>`;
+import { webAdapter } from "./adapters/web"
 
 export default {
-	async fetch(request: Request): Promise<Response> {
-		const url = new URL(request.url);
-
-		if (url.pathname === '/styles.css') {
-			return new Response(styles, { headers: { 'Content-Type': 'text/css' } });
-		}
-
-		if (url.pathname === '/') {
-			return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
-		}
-
-		return new Response('Not Found', { status: 404 });
-	},
+	fetch: webAdapter,
 
 	async email(message: ForwardableEmailMessage, env: Env, ctx: ExecutionContext): Promise<void> {
 		const sender = message.from;
 		const recipient = message.to;
 		const subject = message.headers.get('subject') || '';
+		const body = await new Response(message.raw).text();
 
-		console.log(
-			`Processing email from ${sender} to ${recipient} with subject ${subject}`,
-		);
+		await env.DB.prepare(
+			'INSERT INTO emails (sender, recipient, subject, body, received_at) VALUES (?, ?, ?, ?, ?)'
+		).bind(sender, recipient, subject, body, new Date().toISOString()).run();
+
+		console.log(`Stored email from ${sender} to ${recipient} with subject ${subject}`);
 	},
 } satisfies ExportedHandler<Env>;

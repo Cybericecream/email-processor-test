@@ -16,6 +16,13 @@
 	],
 	"rules": [
 		{ "type": "Text", "globs": ["**/*.dist.css"] }
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "email-processor-db",
+			"database_id": "INSERT_DB"
+		}
 	]
 	/**
 	 * Smart Placement

@@ -41,7 +41,9 @@ export const webAdapter = async (request: Request, env: Env): Promise<Response> 
 	<link rel="stylesheet" href="/styles.css">
 </head>
 <body class="min-h-screen bg-white p-8">
-	<h1 class="text-2xl font-bold mb-6">Received Emails</h1>
+	<h1 class="text-2xl font-bold mb-6">Email Routing Worker</h1>
+    <p>Send me an email and I'll display it here! <a href="mailto:worker@loneouthouse.com">worker@loneouthouse.com</a></p>
+    <h1 class="text-xl font-bold mb-6">Received Emails</h1>
 	<div class="overflow-x-auto">
 		<table class="w-full border-collapse border border-gray-200">
 			<thead class="bg-gray-50">
